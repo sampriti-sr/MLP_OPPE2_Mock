@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLP OPPE2 Practice Mocks — Preprocessing &amp; Classification</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #3949ab;
+      --primary-dark: #283593;
+      --accent: #0d9488;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #283593, #0d9488);
+      color: #fff;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      opacity: 0.94;
+    }
+    main {
+      max-width: 1020px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    .banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .tag {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0.75rem 0 0.4rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-colab {
+      background: #f9ab00;
+      border-color: #e39a00;
+      color: #1e293b;
+    }
+    .btn-colab:hover { background: #eab308; }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    code {
+      background: #f1f5f9;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MLP OPPE2 Practice Mock Exams</h1>
+    <p>Hands-on Colab notebooks and datasets covering <strong>Data Preprocessing</strong> and <strong>Classification Models</strong>.</p>
+  </header>
+
+  <main>
+    <div class="banner">
+      <strong>How to attempt a mock exam:</strong>
+      Download the <strong>Student Notebook (.ipynb)</strong> and its <strong>CSV dataset(s)</strong> (or click <em>Open in Colab</em> when hosted on GitHub), then upload the CSV file(s) to your Google Colab session storage before running the cells.
+    </div>
+
+    <div class="grid">
+      <!-- Mock 1 -->
+      <article class="card">
+        <div>
+          <h2>Mock Exam 1: Clinical Screening</h2>
+          <div class="meta">Single-Dataset End-to-End &bull; 90 Marks &bull; 26 Questions</div>
+          <p>Binary classification with duplicate removal, whitespace/case cleanup, sentinel values, train-only imputation, exact-order <code>ColumnTransformer</code>, <code>SequentialFeatureSelector</code>, linear &amp; non-linear classifiers, and tuning.</p>
+          <div class="tags">
+            <span class="tag">Binary Classification</span>
+            <span class="tag">StratifiedKFold</span>
+            <span class="tag">RidgeClassifier</span>
+            <span class="tag">Perceptron &amp; SGD</span>
+            <span class="tag">SVC &amp; KNN &amp; RF</span>
+          </div>
+          <div class="section-label">Dataset</div>
+          <div class="actions">
+            <a class="btn" href="./datasets/oppe2_mock1_clinical_screening.csv" download>Download CSV (580 &times; 14)</a>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Notebook</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./Mock_OPPE2_1_Student.ipynb" download>Download .ipynb</a>
+            <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_1_Student.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mock 2 -->
+      <article class="card">
+        <div>
+          <h2>Mock Exam 2: Wine &amp; Multiclass</h2>
+          <div class="meta">Two-Part Exam &bull; 90 Marks (45 + 45) &bull; 24 Questions</div>
+          <p><strong>Part 1:</strong> Implausible/out-of-range values, unit-suffix strings, tier binning, and 8-step mixed scaling.<br><strong>Part 2:</strong> Imbalanced 4-class classification with <code>OneVsRest</code>, <code>OneVsOne</code>, <code>SGDClassifier</code>, <code>PCA</code>, <code>RFE</code>, and tree ensembles.</p>
+          <div class="tags">
+            <span class="tag">Hard Preprocessing</span>
+            <span class="tag">4-Class Imbalanced</span>
+            <span class="tag">OVR vs OVO</span>
+            <span class="tag">Macro F1 &amp; Top-2</span>
+            <span class="tag">RFE</span>
+          </div>
+          <div class="section-label">Datasets</div>
+          <div class="actions">
+            <a class="btn" href="./datasets/oppe2_mock2_part1_wine_messy.csv" download>Part 1 CSV (1,500 &times; 14)</a>
+            <a class="btn" href="./datasets/oppe2_mock2_part2_multiclass_clean.csv" download>Part 2 CSV (2,000 &times; 17)</a>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Notebook</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./Mock_OPPE2_2_Student.ipynb" download>Download .ipynb</a>
+            <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_2_Student.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mock 3 -->
+      <article class="card">
+        <div>
+          <h2>Mock Exam 3: Churn &amp; Multi-Label</h2>
+          <div class="meta">Two-Part Exam &bull; 22 Questions</div>
+          <p><strong>Part 1:</strong> Currency &amp; comma-formatted strings, negative sentinels, and time-based train/test split (<code>Year &le; 2022</code>).<br><strong>Part 2:</strong> <code>RepeatedStratifiedKFold</code>, threshold tuning, <code>SelectKBest</code>, <code>HistGradientBoosting</code>, and multi-label chains.</p>
+          <div class="tags">
+            <span class="tag">Time-Based Split</span>
+            <span class="tag">Threshold Tuning</span>
+            <span class="tag">MultiOutput &amp; Chain</span>
+            <span class="tag">HistGradientBoosting</span>
+          </div>
+          <div class="section-label">Datasets</div>
+          <div class="actions">
+            <a class="btn" href="./datasets/oppe2_mock3_part1_churn_messy.csv" download>Part 1 CSV (2,400 &times; 12)</a>
+            <a class="btn" href="./datasets/oppe2_mock3_part2_multilabel_clean.csv" download>Part 2 CSV (2,500 &times; 21)</a>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Notebook</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./Mock_OPPE2_3_Student.ipynb" download>Download .ipynb</a>
+            <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_3_Student.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Machine Learning Practice (MLP) &mdash; OPPE2 Mock Preparation Portal
+    </footer>
+  </main>
+
+  <script>
+    // Automatically enable "Open in Colab" links when served from GitHub Pages (*.github.io/<repo>/...)
+    (function () {
+      const host = window.location.hostname;
+      if (!host.endsWith(".github.io")) return;
+      const user = host.split(".")[0];
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const repo = parts.length > 0 ? parts[0] : `${user}.github.io`;
+      // Subfolder path inside repo (excluding repo name and optional index.html)
+      const subParts = parts.slice(1).filter((p) => p !== "index.html");
+      const prefix = subParts.length ? subParts.join("/") + "/" : "";
+
+      document.querySelectorAll(".colab-link").forEach((el) => {
+        const nb = el.getAttribute("data-nb");
+        el.href = `https://colab.research.google.com/github/${user}/${repo}/blob/main/${prefix}${nb}`;
+        el.classList.remove("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>
