@@ -133,6 +133,77 @@
     }
     .btn-colab:hover { background: #eab308; }
     .hidden { display: none; }
+    .solutions-spoiler {
+      margin-top: 2rem;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+    .solutions-hint {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 0.75rem;
+      user-select: none;
+    }
+    .solutions-content,
+    .solutions-content * {
+      color: #ffffff !important;
+      background-color: #ffffff !important;
+      border-color: #ffffff !important;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .solutions-spoiler:hover .solutions-hint,
+    .solutions-spoiler:focus-within .solutions-hint {
+      color: var(--primary-dark);
+    }
+    .solutions-spoiler:hover .solutions-content,
+    .solutions-spoiler:focus-within .solutions-content {
+      color: var(--text) !important;
+    }
+    .solutions-spoiler:hover .solutions-content .sol-row,
+    .solutions-spoiler:focus-within .solutions-content .sol-row {
+      border-color: var(--border) !important;
+      background-color: #f8fafc !important;
+    }
+    .solutions-spoiler:hover .solutions-content .sol-title,
+    .solutions-spoiler:focus-within .solutions-content .sol-title,
+    .solutions-spoiler:hover .solutions-content .actions,
+    .solutions-spoiler:focus-within .solutions-content .actions {
+      color: var(--primary-dark) !important;
+      background-color: transparent !important;
+    }
+    .solutions-spoiler:hover .solutions-content .btn-primary,
+    .solutions-spoiler:focus-within .solutions-content .btn-primary {
+      background-color: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+    }
+    .solutions-spoiler:hover .solutions-content .btn-colab,
+    .solutions-spoiler:focus-within .solutions-content .btn-colab {
+      background-color: #f9ab00 !important;
+      border-color: #e39a00 !important;
+      color: #1e293b !important;
+    }
+    .sol-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .sol-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+    }
+    .sol-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -244,6 +315,35 @@
         </div>
       </article>
     </div>
+
+    <section class="solutions-spoiler" tabindex="0" aria-label="Solutions (hover to reveal)">
+      <div class="solutions-hint">Solutions (hover here to reveal)</div>
+      <div class="solutions-content">
+        <div class="sol-list">
+          <div class="sol-row">
+            <span class="sol-title">Mock Exam 1: Clinical Screening &mdash; Solution Notebook</span>
+            <div class="actions">
+              <a class="btn btn-primary" href="./Mock_OPPE2_1_Solution.ipynb" download>Download Solution .ipynb</a>
+              <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_1_Solution.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+            </div>
+          </div>
+          <div class="sol-row">
+            <span class="sol-title">Mock Exam 2: Wine &amp; Multiclass &mdash; Solution Notebook</span>
+            <div class="actions">
+              <a class="btn btn-primary" href="./Mock_OPPE2_2_Solution.ipynb" download>Download Solution .ipynb</a>
+              <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_2_Solution.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+            </div>
+          </div>
+          <div class="sol-row">
+            <span class="sol-title">Mock Exam 3: Churn &amp; Multi-Label &mdash; Solution Notebook</span>
+            <div class="actions">
+              <a class="btn btn-primary" href="./Mock_OPPE2_3_Solution.ipynb" download>Download Solution .ipynb</a>
+              <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_3_Solution.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <footer>
       Machine Learning Practice (MLP) &mdash; OPPE2 Mock Preparation Portal
