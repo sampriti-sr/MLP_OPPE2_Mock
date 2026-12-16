@@ -56,7 +56,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
       gap: 1.25rem;
     }
     .card {
@@ -161,7 +161,6 @@
     .solutions-spoiler:hover .solutions-content,
     .solutions-spoiler:focus-within .solutions-content {
       color: var(--text) !important;
-      font: Times New Roman;
     }
     .solutions-spoiler:hover .solutions-content .sol-row,
     .solutions-spoiler:focus-within .solutions-content .sol-row {
@@ -315,6 +314,32 @@
           </div>
         </div>
       </article>
+
+      <!-- Preprocessing Drill -->
+      <article class="card">
+        <div>
+          <h2>OPPE2 Practice: Preprocessing (Text &amp; Tabular)</h2>
+          <div class="meta">Self-Contained Coding Drill &bull; 100 Marks &bull; 10 Questions</div>
+          <p>Medium-to-hard coding practice with built-in <code>assert</code> check cells: <code>ColumnTransformer</code>, custom <code>IQRClipper</code>, regex text cleaning, <code>CountVectorizer</code> n-grams, TF-IDF from scratch, OOV cosine ranking, negation tokenizer, and pipeline debugging.</p>
+          <div class="tags">
+            <span class="tag">Custom Transformer</span>
+            <span class="tag">TF-IDF Scratch</span>
+            <span class="tag">Text + Tabular</span>
+            <span class="tag">Pipeline Debugging</span>
+          </div>
+          <div class="section-label">Dataset</div>
+          <div class="actions">
+            <span class="meta" style="margin:0;">Self-contained &mdash; no CSV upload needed</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Notebook</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./OPPE2_Preprocessing_Questions.ipynb" download>Download .ipynb</a>
+            <a class="btn btn-colab colab-link hidden" data-nb="OPPE2_Preprocessing_Questions.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <section class="solutions-spoiler" tabindex="0" aria-label="Solutions (hover to reveal)">
@@ -322,24 +347,31 @@
       <div class="solutions-content">
         <div class="sol-list">
           <div class="sol-row">
-            <span class="sol-title">Mock OPPE Set 1: Clinical Screening &mdash; Solution Notebook</span>
+            <span class="sol-title">Mock Exam 1: Clinical Screening &mdash; Solution Notebook</span>
             <div class="actions">
               <a class="btn btn-primary" href="./Mock_OPPE2_1_Solution.ipynb" download>Download Solution .ipynb</a>
               <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_1_Solution.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             </div>
           </div>
           <div class="sol-row">
-            <span class="sol-title">Mock OPPE Set 2: Wine &amp; Multiclass &mdash; Solution Notebook</span>
+            <span class="sol-title">Mock Exam 2: Wine &amp; Multiclass &mdash; Solution Notebook</span>
             <div class="actions">
               <a class="btn btn-primary" href="./Mock_OPPE2_2_Solution.ipynb" download>Download Solution .ipynb</a>
               <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_2_Solution.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             </div>
           </div>
           <div class="sol-row">
-            <span class="sol-title">Mock OPPE Set 3: Churn &amp; Multi-Label &mdash; Solution Notebook</span>
+            <span class="sol-title">Mock Exam 3: Churn &amp; Multi-Label &mdash; Solution Notebook</span>
             <div class="actions">
               <a class="btn btn-primary" href="./Mock_OPPE2_3_Solution.ipynb" download>Download Solution .ipynb</a>
               <a class="btn btn-colab colab-link hidden" data-nb="Mock_OPPE2_3_Solution.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+            </div>
+          </div>
+          <div class="sol-row">
+            <span class="sol-title">OPPE2 Practice: Preprocessing &mdash; Answer Key</span>
+            <div class="actions">
+              <a class="btn btn-primary" href="./OPPE2_Preprocessing_Answer_Key.ipynb" download>Download Answer Key .ipynb</a>
+              <a class="btn btn-colab colab-link hidden" data-nb="OPPE2_Preprocessing_Answer_Key.ipynb" target="_blank" rel="noopener">Open in Colab</a>
             </div>
           </div>
         </div>
